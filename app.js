@@ -398,7 +398,10 @@ function openSettings() {
 }
 
 function extractCode(v) {
-  const m = String(v).match(/p=([a-z0-9]{16,})/i) || String(v).trim().match(/^([a-z0-9]{16,})$/i);
+  let t = String(v || '');
+  try { t = decodeURIComponent(t); } catch { /* lien déjà décodé */ }
+  t = t.replace(/\s+/g, ' ');
+  const m = t.match(/p=([a-z0-9]{16,})/i) || t.trim().match(/^([a-z0-9]{16,})$/i);
   return m ? m[1].toLowerCase() : null;
 }
 function openJoin() {
@@ -410,7 +413,7 @@ function openJoin() {
     sheet.querySelector('#cancel').onclick = closeSheet;
     sheet.querySelector('#ok').onclick = () => {
       const c = extractCode(sheet.querySelector('#join-code').value);
-      if (!c) { toast('Lien ou code invalide'); return; }
+      if (!c) { toast(/github\.io/.test(sheet.querySelector('#join-code').value) ? 'Ce lien ne contient pas le code du planning (#p=…)' : 'Lien ou code invalide'); return; }
       localStorage.setItem('we-code', c); location.reload();
     };
   });
