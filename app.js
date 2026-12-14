@@ -197,7 +197,8 @@ function render() {
   const start = addDays(thisSat, -7 * state.pastWeeks);
   const evs = eventsByDate(), extras = extrasSet(), hols = holidaysAll();
   let html = '';
-  html += `<button class="more-past" data-action="past">↑ Voir les week-ends passés</button>`;
+  html += `<div class="past-btns"><button class="more-past" data-action="past">↑ ${state.pastWeeks ? 'Voir plus loin' : 'Voir les week-ends passés'}</button>`
+    + (state.pastWeeks ? `<button class="more-past" data-action="hide-past">Masquer les passés</button>` : '') + `</div>`;
 
   let lastMonth = '';
   for (let w = 0; w < WEEKS_AHEAD + state.pastWeeks; w++) {
@@ -382,6 +383,7 @@ $('#list').addEventListener('click', e => {
   else if (t.dataset.addday) openAddDay(t.dataset.addday);
   else if (t.dataset.action === 'settings') openSettings();
   else if (t.dataset.action === 'past') { state.pastWeeks += 8; render(); window.scrollTo(0, 0); }
+  else if (t.dataset.action === 'hide-past') { state.pastWeeks = 0; render(); document.getElementById('current')?.scrollIntoView({ block: 'center' }); }
 });
 $('#btn-settings').onclick = openSettings;
 $('#btn-today').onclick = () => document.getElementById('current')?.scrollIntoView({ behavior: 'smooth', block: 'center' });

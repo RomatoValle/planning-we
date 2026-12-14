@@ -77,8 +77,9 @@ h1 { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: elli
 @media (prefers-color-scheme: dark) {
   .month { --mbg: hsl(var(--m) 35% 24%); --mink: hsl(var(--m) 80% 82%); }
 }
+.past-btns { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .more-past {
-  display: block; margin: 14px auto 0; border: 1px dashed var(--line); background: transparent;
+  display: block; margin: 0; border: 1px dashed var(--line); background: transparent;
   color: var(--muted); border-radius: 999px; padding: 8px 16px; font-size: 15px;
 }
 .banner {
