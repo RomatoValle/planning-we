@@ -8,7 +8,7 @@ Une petite appli (web, installable sur iPhone) pour noter ce qui est prévu **le
 - Vacances scolaires officielles (zone A, B, C ou Corse) chargées automatiquement depuis data.education.gouv.fr, plus vos propres vacances ajoutées à la main (⚙︎ Réglages).
 - Fonctionne hors ligne, se synchronise dès que le réseau revient.
 
-Adresse de l'appli : **https://romatovalle.github.io/planning-we/**
+Adresse de l'appli : **https://romato3108.github.io/planning-we/**
 
 ---
 
