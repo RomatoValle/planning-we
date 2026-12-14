@@ -75,4 +75,4 @@ Le point en haut à côté du titre indique l'état : 🟢 synchronisé, 🟠 ho
 |---|---|
 | `index.html`, `style.css`, `app.js` | l'appli |
 | `config.js` | configuration Firebase (partage) |
-| `manifest.webmanifest`, `sw.js`, `icons/` | installation sur l'écran d'accueil et mode hors ligne |
+| `manifest.webmanifest`, `sw.js`, icônes `.png` | installation sur l'écran d'accueil et mode hors ligne |
