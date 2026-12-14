@@ -232,6 +232,7 @@ function render() {
     const past = sD < today;
     const current = sS === iso(thisSat);
     html += `<article style="--m:${hue}" class="we${hol ? ' holiday' : ''}${past ? ' past' : ''}${current ? ' current' : ''}" ${current ? 'id="current"' : ''}>
+      ${current ? '<span class="badge-now">Ce week-end</span>' : ''}
       ${hol ? `<div class="ribbon">🏖️ ${esc(hol.label)}</div>` : ''}
       <div class="days">${dayHtml(sS, 'sat', evs[sS], today)}${dayHtml(sD, 'sun', evs[sD], today)}</div>
     </article>`;
