@@ -248,6 +248,20 @@
     "emoji": "⛰️",
     "time": "10:00"
    }
+  },
+  {
+   "id": "norm-ski-dimanche-2",
+   "weekday": 0,
+   "match": [
+    "ski",
+    "esf",
+    "chinaillon"
+   ],
+   "set": {
+    "text": "Ski ESF Chinaillon",
+    "emoji": "⛰️",
+    "time": "10:00"
+   }
   }
  ]
 }

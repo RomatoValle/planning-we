@@ -464,7 +464,7 @@ async function applyPresets() {
       if (done.has(n.id)) continue;
       done.add(n.id);
       for (const [id, v] of Object.entries(state.items)) {
-        if (v.type !== 'event' || id.startsWith('preset-')) continue;
+        if (v.type !== 'event') continue;
         if (n.weekday != null && parse(v.date).getDay() !== n.weekday) continue;
         const t = (v.text || '').toLowerCase();
         if (n.match.some(m => t.includes(m))) store.set(id, { ...v, ...n.set });
