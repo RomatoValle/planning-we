@@ -67,8 +67,15 @@ h1 { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: elli
 /* ── Liste ───────────────────────────────────────────────── */
 .list { max-width: 640px; margin: 0 auto; padding: 4px 14px 120px; }
 .month {
-  font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
-  color: var(--muted); margin: 26px 6px 10px;
+  --mbg: hsl(var(--m) 75% 90%); --mink: hsl(var(--m) 55% 30%);
+  position: sticky; top: calc(env(safe-area-inset-top) + 55px); z-index: 5;
+  font-size: 22px; font-weight: 800; letter-spacing: -.01em;
+  background: var(--mbg); color: var(--mink);
+  margin: 28px -4px 12px; padding: 10px 16px; border-radius: 16px;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--bg) 70%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .month { --mbg: hsl(var(--m) 35% 24%); --mink: hsl(var(--m) 80% 82%); }
 }
 .more-past {
   display: block; margin: 14px auto 0; border: 1px dashed var(--line); background: transparent;
@@ -85,13 +92,14 @@ h1 { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: elli
   background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
   overflow: hidden; margin: 10px 0; border: 1px solid var(--line);
 }
+.we { border-left: 7px solid hsl(var(--m) 65% 62%); }
 .we.current { outline: 2.5px solid var(--accent); outline-offset: 2px; }
 .we.past { opacity: .55; }
 .ribbon {
   background: var(--holiday); color: var(--holiday-ink);
   font-size: 13px; font-weight: 700; padding: 6px 14px; display: flex; gap: 6px;
 }
-.we.holiday { border-color: color-mix(in srgb, var(--holiday-ink) 30%, transparent); }
+.we.holiday { border-top-color: color-mix(in srgb, var(--holiday-ink) 30%, transparent); border-right-color: color-mix(in srgb, var(--holiday-ink) 30%, transparent); border-bottom-color: color-mix(in srgb, var(--holiday-ink) 30%, transparent); }
 .days { display: grid; grid-template-columns: 1fr 1fr; }
 .day {
   padding: 12px 12px 14px; min-height: 96px; display: flex; flex-direction: column; gap: 6px;

@@ -10,7 +10,8 @@ import { firebaseConfig } from './config.js';
    ════════════════════════════════════════════════════════════ */
 
 const FIREBASE_VERSION = '13.5.0';
-const ZONES = ['Zone A', 'Zone B', 'Zone C', 'Corse'];
+const ZONE = 'Zone A';   // Annecy (académie de Grenoble)
+const MONTH_HUES = [210, 275, 145, 90, 330, 48, 22, 0, 185, 28, 255, 350]; // une couleur par mois
 const EMOJIS = ['', '🎉', '🍽️', '👨‍👩‍👧', '🏡', '✈️', '🚗', '⛰️', '🏖️', '⚽', '🎂', '🛒', '🎬'];
 const WEEKS_AHEAD = 60;
 
@@ -195,12 +196,7 @@ function render() {
   const thisSat = addDays(now, dow === 0 ? -1 : 6 - dow);
   const start = addDays(thisSat, -7 * state.pastWeeks);
   const evs = eventsByDate(), extras = extrasSet(), hols = holidaysAll();
-  const settings = state.items.settings || {};
-
   let html = '';
-  if (!settings.zone && !localStorage.getItem('we-zone-dismissed')) {
-    html += `<div class="banner">🏖️ <span>Afficher les vacances scolaires ?</span><button data-action="settings">Choisir la zone</button></div>`;
-  }
   html += `<button class="more-past" data-action="past">↑ Voir les week-ends passés</button>`;
 
   let lastMonth = '';
@@ -216,7 +212,8 @@ function render() {
       else if (ferie(s)) gap.push([s, true]);
     }
     const monthKey = fmt(sat, { month: 'long', year: 'numeric' });
-    if (monthKey !== lastMonth) { html += `<div class="month">${monthKey}</div>`; lastMonth = monthKey; }
+    const hue = MONTH_HUES[sat.getMonth()];
+    if (monthKey !== lastMonth) { html += `<div class="month" style="--m:${hue}">${cap(monthKey)}</div>`; lastMonth = monthKey; }
 
     html += `<div class="gap">${gap.map(([s, auto]) => extraHtml(s, evs[s], auto)).join('')}
       <button class="add-day" data-addday="${iso(addDays(sat, -5))}">＋ jour en semaine</button></div>`;
@@ -224,7 +221,7 @@ function render() {
     const hol = holidayOn(sS, hols) || holidayOn(sD, hols);
     const past = sD < today;
     const current = sS === iso(thisSat);
-    html += `<article class="we${hol ? ' holiday' : ''}${past ? ' past' : ''}${current ? ' current' : ''}" ${current ? 'id="current"' : ''}>
+    html += `<article style="--m:${hue}" class="we${hol ? ' holiday' : ''}${past ? ' past' : ''}${current ? ' current' : ''}" ${current ? 'id="current"' : ''}>
       ${hol ? `<div class="ribbon">🏖️ ${esc(hol.label)}</div>` : ''}
       <div class="days">${dayHtml(sS, 'sat', evs[sS], today)}${dayHtml(sD, 'sun', evs[sD], today)}</div>
     </article>`;
@@ -315,15 +312,13 @@ function openAddDay(mondayIso) {
 
 // Réglages
 function openSettings() {
-  const settings = state.items.settings || {};
   const code = localStorage.getItem('we-code');
   const manual = holidaysAll().filter(h => h.manual).sort((a, b) => a.start.localeCompare(b.start));
   openSheet(`
     <h2>Réglages</h2>
 
     <h3>Vacances scolaires</h3>
-    <div class="seg">${['', ...ZONES].map(z => `<button data-zone="${z}" class="${(settings.zone || '') === z ? 'on' : ''}">${z || 'Aucune'}</button>`).join('')}</div>
-    <p class="note">Les dates officielles sont chargées automatiquement (data.education.gouv.fr).</p>
+    <p class="note" style="margin-top:0">Zone A (Annecy) : les dates officielles sont chargées automatiquement depuis data.education.gouv.fr.</p>
 
     <h3>Vacances ajoutées à la main</h3>
     <div class="list-rows">${manual.map(h => `<div class="r"><span>🏖️ <b>${esc(h.label)}</b><br>${shortDate(h.start)} → ${shortDate(h.end)}</span><button data-delhol="${h.id}">Retirer</button></div>`).join('') || '<p class="note">Aucune pour l\'instant.</p>'}</div>
@@ -339,12 +334,6 @@ function openSettings() {
       <div class="row"><button class="btn" id="join">Rejoindre un autre planning</button></div>
     ` : `<p class="note" style="margin-top:0">Pour l'instant, le planning est enregistré sur ce téléphone uniquement. Pour le partager, suis l'étape « Firebase » du guide (README du dépôt GitHub).</p>`}
     <div class="row"><button class="btn" id="close">Fermer</button></div>`, sheet => {
-    sheet.querySelectorAll('[data-zone]').forEach(b => b.onclick = () => {
-      store.set('settings', { ...settings, type: 'settings', zone: b.dataset.zone });
-      localStorage.setItem('we-zone-dismissed', '1');
-      loadSchoolHolidays(b.dataset.zone).then(render);
-      closeSheet(); toast(b.dataset.zone ? 'Vacances ' + b.dataset.zone + ' affichées' : 'Vacances scolaires masquées');
-    });
     sheet.querySelectorAll('[data-delhol]').forEach(b => b.onclick = () => { store.remove(b.dataset.delhol); openSettings(); });
     sheet.querySelector('#hol-add').onclick = () => {
       const label = sheet.querySelector('#hol-label').value.trim() || 'Vacances';
@@ -413,7 +402,7 @@ function welcome() {
   $('#w-join').onclick = openJoin;
 }
 
-let lastZone = null;
+let holidaysLoaded = false;
 async function start() {
   // Lien de partage : …#p=CODE
   const fromHash = extractCode(location.hash);
@@ -434,8 +423,7 @@ async function start() {
   store.subscribe((items, sync) => {
     state.items = items;
     setSync(sync);
-    const zone = items.settings?.zone || '';
-    if (zone !== lastZone) { lastZone = zone; loadSchoolHolidays(zone).then(render); }
+    if (!holidaysLoaded) { holidaysLoaded = true; loadSchoolHolidays(ZONE).then(render); }
     const first = !$('#current');
     render();
     if (first) document.getElementById('current')?.scrollIntoView({ block: 'center' });

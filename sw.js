@@ -1,5 +1,5 @@
 // Service worker : l'appli s'ouvre même sans réseau, et se met à jour toute seule.
-const CACHE = 'we-v1';
+const CACHE = 'we-v2';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
