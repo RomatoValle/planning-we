@@ -442,7 +442,7 @@ function welcome() {
         <button class="btn" id="w-join">🔗 J'ai reçu un lien</button>
       </div>
     </div>`;
-  $('#w-new').onclick = () => { localStorage.setItem('we-code', newCode()); location.reload(); };
+  $('#w-new').onclick = () => { localStorage.setItem('we-code', newCode()); localStorage.setItem('we-migrate', '1'); location.reload(); };
   $('#w-join').onclick = openJoin;
 }
 
@@ -457,7 +457,9 @@ async function applyPresets() {
     const res = await fetch('presets.json', { cache: 'no-store' });
     if (!res.ok) return;
     const { items = [], normalize = [] } = await res.json();
-    const done = new Set(JSON.parse(localStorage.getItem('we-presets') || '[]'));
+    // Liste des ajouts déjà faits : sur ce téléphone + partagée (pour qu'un événement supprimé par l'un ne revienne pas chez l'autre)
+    const done = new Set([...JSON.parse(localStorage.getItem('we-presets') || '[]'), ...(state.items['meta-presets']?.done || [])]);
+    const before = done.size;
     let added = 0;
     // Harmonisation ponctuelle des événements déjà saisis (ex. tous les dimanches de ski au même nom)
     for (const n of normalize) {
@@ -482,6 +484,8 @@ async function applyPresets() {
       added++;
     }
     localStorage.setItem('we-presets', JSON.stringify([...done]));
+    if (store instanceof CloudStore && (done.size !== before || (state.items['meta-presets']?.done || []).length !== done.size))
+      store.set('meta-presets', { type: 'meta', done: [...done] });
     if (added) toast(`${added} événement${added > 1 ? 's' : ''} ajouté${added > 1 ? 's' : ''} au planning`);
   } catch (e) { console.warn('presets', e); }
 }
@@ -496,7 +500,19 @@ async function start() {
   if (firebaseConfig) {
     const code = localStorage.getItem('we-code');
     if (!code) { setSync('local'); welcome(); return; }
-    try { store = await CloudStore.create(firebaseConfig, code); }
+    try {
+      store = await CloudStore.create(firebaseConfig, code);
+      // Nouveau planning partagé : on y recopie ce qui était déjà noté sur ce téléphone
+      if (localStorage.getItem('we-migrate')) {
+        const local = JSON.parse(localStorage.getItem('we-items') || '{}');
+        const ids = Object.keys(local);
+        for (const id of ids) store.set(id, local[id]);
+        const done = JSON.parse(localStorage.getItem('we-presets') || '[]');
+        if (done.length) store.set('meta-presets', { type: 'meta', done });
+        localStorage.removeItem('we-migrate');
+        if (ids.length) setTimeout(() => toast(`${ids.length} événements recopiés dans le planning partagé`), 800);
+      }
+    }
     catch (e) { console.error(e); toast('Mode hors ligne'); store = new LocalStore(); }
   } else {
     store = new LocalStore();
