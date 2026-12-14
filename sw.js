@@ -1,6 +1,6 @@
 // Service worker : l'appli s'ouvre même sans réseau, et se met à jour toute seule.
-const CACHE = 'we-v7';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'manifest.webmanifest',
+const CACHE = 'we-v8';
+const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'manifest.webmanifest', 'presets.json',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

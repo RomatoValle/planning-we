@@ -12,7 +12,7 @@ import { firebaseConfig } from './config.js';
 const FIREBASE_VERSION = '13.5.0';
 const ZONE = 'Zone A';   // Annecy (académie de Grenoble)
 const MONTH_HUES = [210, 275, 145, 90, 330, 48, 22, 0, 185, 28, 255, 350]; // une couleur par mois
-const EMOJIS = ['', '🎉', '🍽️', '👨‍👩‍👧', '🏡', '✈️', '🚗', '⛰️', '🏖️', '🏃‍♂️', '🎂', '🛒', '🎬'];
+const EMOJIS = ['', '🎉', '🍽️', '👨‍👩‍👧', '🏡', '✈️', '🚗', '⛰️', '🏖️', '🏃‍♂️', '💃', '🎂', '🛒', '🎬'];
 const WEEKS_AHEAD = 60;
 
 const $ = s => document.querySelector(s);
@@ -447,6 +447,33 @@ function welcome() {
 }
 
 let holidaysLoaded = false;
+
+// Événements préparés par Claude (presets.json) : ajoutés une seule fois, sans doublon
+// (si un truc du même genre existe déjà ce jour-là, on ne l'ajoute pas ; si tu le supprimes, il ne revient pas)
+let presetsDone = false;
+async function applyPresets() {
+  if (presetsDone) return; presetsDone = true;
+  try {
+    const res = await fetch('presets.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const { items = [] } = await res.json();
+    const done = new Set(JSON.parse(localStorage.getItem('we-presets') || '[]'));
+    let added = 0;
+    for (const p of items) {
+      if (done.has(p.id)) continue;
+      done.add(p.id);
+      if (state.items[p.id]) continue;
+      const key = (p.match || p.text).toLowerCase();
+      const dup = Object.values(state.items).some(v => v.type === 'event' && v.date === p.date && (v.text || '').toLowerCase().includes(key));
+      if (dup) continue;
+      const { id, match, ...data } = p;
+      store.set(id, { ...data, createdAt: Date.now() });
+      added++;
+    }
+    localStorage.setItem('we-presets', JSON.stringify([...done]));
+    if (added) toast(`${added} événement${added > 1 ? 's' : ''} ajouté${added > 1 ? 's' : ''} au planning`);
+  } catch (e) { console.warn('presets', e); }
+}
 async function start() {
   // Lien de partage : …#p=CODE
   const fromHash = extractCode(location.hash);
@@ -468,6 +495,7 @@ async function start() {
     state.items = items;
     setSync(sync);
     if (!holidaysLoaded) { holidaysLoaded = true; loadSchoolHolidays(ZONE).then(render); }
+    if (sync !== 'off' || Object.keys(items).length) applyPresets();
     const first = !$('#current');
     render();
     if (first) document.getElementById('current')?.scrollIntoView({ block: 'center' });

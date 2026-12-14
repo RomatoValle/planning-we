@@ -1,0 +1,238 @@
+{
+ "items": [
+  {
+   "id": "preset-ski-2027-01-03",
+   "type": "event",
+   "date": "2027-01-03",
+   "time": "10:00",
+   "text": "Ski ESF Chinaillon",
+   "emoji": "⛰️",
+   "match": "ski"
+  },
+  {
+   "id": "preset-ski-2027-01-10",
+   "type": "event",
+   "date": "2027-01-10",
+   "time": "10:00",
+   "text": "Ski ESF Chinaillon",
+   "emoji": "⛰️",
+   "match": "ski"
+  },
+  {
+   "id": "preset-ski-2027-01-17",
+   "type": "event",
+   "date": "2027-01-17",
+   "time": "10:00",
+   "text": "Ski ESF Chinaillon",
+   "emoji": "⛰️",
+   "match": "ski"
+  },
+  {
+   "id": "preset-ski-2027-01-24",
+   "type": "event",
+   "date": "2027-01-24",
+   "time": "10:00",
+   "text": "Ski ESF Chinaillon",
+   "emoji": "⛰️",
+   "match": "ski"
+  },
+  {
+   "id": "preset-ski-2027-01-31",
+   "type": "event",
+   "date": "2027-01-31",
+   "time": "10:00",
+   "text": "Ski ESF Chinaillon",
+   "emoji": "⛰️",
+   "match": "ski"
+  },
+  {
+   "id": "preset-ski-2027-03-07",
+   "type": "event",
+   "date": "2027-03-07",
+   "time": "10:00",
+   "text": "Ski ESF Chinaillon",
+   "emoji": "⛰️",
+   "match": "ski"
+  },
+  {
+   "id": "preset-ski-2027-03-14",
+   "type": "event",
+   "date": "2027-03-14",
+   "time": "10:00",
+   "text": "Ski ESF Chinaillon",
+   "emoji": "⛰️",
+   "match": "ski"
+  },
+  {
+   "id": "preset-ski-2027-03-21",
+   "type": "event",
+   "date": "2027-03-21",
+   "time": "10:00",
+   "text": "Ski ESF Chinaillon",
+   "emoji": "⛰️",
+   "match": "ski"
+  },
+  {
+   "id": "preset-ski-2027-03-28",
+   "type": "event",
+   "date": "2027-03-28",
+   "time": "10:00",
+   "text": "Ski ESF Chinaillon",
+   "emoji": "⛰️",
+   "match": "ski"
+  },
+  {
+   "id": "preset-danse-2027-01-09",
+   "type": "event",
+   "date": "2027-01-09",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  },
+  {
+   "id": "preset-danse-2027-01-16",
+   "type": "event",
+   "date": "2027-01-16",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  },
+  {
+   "id": "preset-danse-2027-01-23",
+   "type": "event",
+   "date": "2027-01-23",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  },
+  {
+   "id": "preset-danse-2027-01-30",
+   "type": "event",
+   "date": "2027-01-30",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  },
+  {
+   "id": "preset-danse-2027-02-06",
+   "type": "event",
+   "date": "2027-02-06",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  },
+  {
+   "id": "preset-danse-2027-03-06",
+   "type": "event",
+   "date": "2027-03-06",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  },
+  {
+   "id": "preset-danse-2027-03-13",
+   "type": "event",
+   "date": "2027-03-13",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  },
+  {
+   "id": "preset-danse-2027-03-20",
+   "type": "event",
+   "date": "2027-03-20",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  },
+  {
+   "id": "preset-danse-2027-03-27",
+   "type": "event",
+   "date": "2027-03-27",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  },
+  {
+   "id": "preset-danse-2027-04-03",
+   "type": "event",
+   "date": "2027-04-03",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  },
+  {
+   "id": "preset-danse-2027-05-15",
+   "type": "event",
+   "date": "2027-05-15",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  },
+  {
+   "id": "preset-danse-2027-05-22",
+   "type": "event",
+   "date": "2027-05-22",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  },
+  {
+   "id": "preset-danse-2027-05-29",
+   "type": "event",
+   "date": "2027-05-29",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  },
+  {
+   "id": "preset-danse-2027-06-05",
+   "type": "event",
+   "date": "2027-06-05",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  },
+  {
+   "id": "preset-danse-2027-06-12",
+   "type": "event",
+   "date": "2027-06-12",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  },
+  {
+   "id": "preset-danse-2027-06-19",
+   "type": "event",
+   "date": "2027-06-19",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  },
+  {
+   "id": "preset-danse-2027-06-26",
+   "type": "event",
+   "date": "2027-06-26",
+   "time": "09:50",
+   "text": "Danse",
+   "emoji": "💃",
+   "match": "danse"
+  }
+ ]
+}
