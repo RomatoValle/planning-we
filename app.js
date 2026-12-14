@@ -456,9 +456,20 @@ async function applyPresets() {
   try {
     const res = await fetch('presets.json', { cache: 'no-store' });
     if (!res.ok) return;
-    const { items = [] } = await res.json();
+    const { items = [], normalize = [] } = await res.json();
     const done = new Set(JSON.parse(localStorage.getItem('we-presets') || '[]'));
     let added = 0;
+    // Harmonisation ponctuelle des événements déjà saisis (ex. tous les dimanches de ski au même nom)
+    for (const n of normalize) {
+      if (done.has(n.id)) continue;
+      done.add(n.id);
+      for (const [id, v] of Object.entries(state.items)) {
+        if (v.type !== 'event' || id.startsWith('preset-')) continue;
+        if (n.weekday != null && parse(v.date).getDay() !== n.weekday) continue;
+        const t = (v.text || '').toLowerCase();
+        if (n.match.some(m => t.includes(m))) store.set(id, { ...v, ...n.set });
+      }
+    }
     for (const p of items) {
       if (done.has(p.id)) continue;
       done.add(p.id);
