@@ -123,12 +123,10 @@ h1 { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: elli
 .items { display: flex; flex-direction: column; gap: 5px; }
 .item {
   border: 0; text-align: left; width: 100%;
-  background: color-mix(in srgb, var(--accent) 9%, var(--card));
+  background: hsl(var(--m, 30) 75% 91%); color: hsl(var(--m, 30) 55% 24%);
   border-radius: 11px; padding: 7px 9px; font-size: 16px; font-weight: 600; line-height: 1.25;
   word-break: break-word;
 }
-.day.sat .item { background: color-mix(in srgb, var(--sat) 10%, var(--card)); }
-.day.sun .item { background: color-mix(in srgb, var(--sun) 10%, var(--card)); }
 .item small { display: block; font-size: 12px; font-weight: 600; opacity: .65; margin-top: 2px; }
 .item.multi { border-left: 4px solid currentColor; }
 .item .time { display: inline-block; font-size: 13px; font-weight: 800; background: var(--card); border-radius: 6px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
@@ -156,7 +154,6 @@ h1 { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: elli
 .extra .dow { color: var(--extra); font-size: 12px; }
 .extra .num { font-size: 21px; }
 .extra .body { flex: 1; display: flex; flex-direction: column; gap: 5px; min-height: 40px; justify-content: center; }
-.extra .item { background: color-mix(in srgb, var(--extra) 11%, var(--card)); }
 .extra.ferie-auto { border-color: color-mix(in srgb, var(--ferie-ink) 45%, transparent); }
 .add-day {
   align-self: center; border: 0; background: transparent; color: var(--muted);
@@ -227,3 +224,7 @@ h1 { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: elli
 
 @keyframes up { from { transform: translateY(100%); } }
 @keyframes fade { from { opacity: 0; } }
+
+@media (prefers-color-scheme: dark) {
+  .item { background: hsl(var(--m, 30) 30% 26%); color: hsl(var(--m, 30) 80% 88%); }
+}

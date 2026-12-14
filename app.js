@@ -178,7 +178,7 @@ function itemHtml(e) {
 
 function dayHtml(s, cls, evs, today) {
   const d = parse(s), f = ferie(s);
-  return `<div class="day ${cls}${s === today ? ' today' : ''}" data-add="${s}" role="button" tabindex="0">
+  return `<div class="day ${cls}${s === today ? ' today' : ''}" style="--m:${MONTH_HUES[d.getMonth()]}" data-add="${s}" role="button" tabindex="0">
     <div class="day-head"><span class="dow">${fmt(d, { weekday: 'short' }).replace('.', '')}</span>
       <span class="num">${d.getDate()}</span>${f ? `<span class="tag-ferie">${esc(f)}</span>` : ''}</div>
     <div class="items">${(evs || []).map(itemHtml).join('')}</div>
@@ -188,7 +188,7 @@ function dayHtml(s, cls, evs, today) {
 
 function extraHtml(s, evs, auto) {
   const d = parse(s), f = ferie(s);
-  return `<div class="extra${auto ? ' ferie-auto' : ''}" data-add="${s}" role="button" tabindex="0">
+  return `<div class="extra${auto ? ' ferie-auto' : ''}" style="--m:${MONTH_HUES[d.getMonth()]}" data-add="${s}" role="button" tabindex="0">
     <div class="day-head"><span class="dow">${fmt(d, { weekday: 'short' }).replace('.', '')}</span><span class="num">${d.getDate()}</span></div>
     <div class="body">
       ${f ? `<span><span class="tag-ferie">${esc(f)}</span></span>` : ''}
