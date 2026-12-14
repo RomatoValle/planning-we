@@ -131,6 +131,11 @@ h1 { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: elli
 .day.sun .item { background: color-mix(in srgb, var(--sun) 10%, var(--card)); }
 .item small { display: block; font-size: 12px; font-weight: 600; opacity: .65; margin-top: 2px; }
 .item.multi { border-left: 4px solid currentColor; }
+.item .time { display: inline-block; font-size: 13px; font-weight: 800; background: var(--card); border-radius: 6px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
+.time-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; background: var(--card); border-radius: 14px; padding: 8px 12px; border: 1.5px solid var(--line); }
+.time-row span { flex: 1; font-weight: 600; }
+.sheet .time-row input { width: auto; min-width: 110px; padding: 8px 10px; font-size: 17px; }
+.time-row button { border: 0; background: transparent; color: var(--muted); font-weight: 600; font-size: 15px; padding: 8px 4px; }
 .span-box { margin-top: 12px; background: var(--card); border-radius: 14px; padding: 10px 12px; border: 1.5px solid var(--line); }
 .span-row { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
 .span-row span { width: 28px; color: var(--muted); font-weight: 600; }

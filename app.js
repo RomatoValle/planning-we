@@ -12,7 +12,7 @@ import { firebaseConfig } from './config.js';
 const FIREBASE_VERSION = '13.5.0';
 const ZONE = 'Zone A';   // Annecy (académie de Grenoble)
 const MONTH_HUES = [210, 275, 145, 90, 330, 48, 22, 0, 185, 28, 255, 350]; // une couleur par mois
-const EMOJIS = ['', '🎉', '🍽️', '👨‍👩‍👧', '🏡', '✈️', '🚗', '⛰️', '🏖️', '⚽', '🎂', '🛒', '🎬'];
+const EMOJIS = ['', '🎉', '🍽️', '👨‍👩‍👧', '🏡', '✈️', '🚗', '⛰️', '🏖️', '🏃‍♂️', '🎂', '🛒', '🎬'];
 const WEEKS_AHEAD = 60;
 
 const $ = s => document.querySelector(s);
@@ -165,14 +165,15 @@ function eventsByDate() {
       (map[s] ||= []).push({ id, ...v, end, multi: end !== v.date });
     }
   }
-  for (const k in map) map[k].sort((a, b) => (b.multi - a.multi) || (a.createdAt || 0) - (b.createdAt || 0));
+  for (const k in map) map[k].sort((a, b) => (b.multi - a.multi) || (a.time || '99').localeCompare(b.time || '99') || (a.createdAt || 0) - (b.createdAt || 0));
   return map;
 }
 const extrasSet = () => new Set(Object.values(state.items).filter(v => v.type === 'extra').map(v => v.date));
 
 function itemHtml(e) {
   const span = e.multi ? `<small>${fmt(parse(e.date), { weekday: 'short', day: 'numeric' })} → ${fmt(parse(e.end), { weekday: 'short', day: 'numeric', month: 'short' })}</small>` : '';
-  return `<button class="item${e.multi ? ' multi' : ''}" data-edit="${e.id}">${e.emoji ? e.emoji + ' ' : ''}${esc(e.text)}${span}</button>`;
+  const time = e.time ? `<span class="time">${esc(e.time.replace(':', 'h'))}</span>` : '';
+  return `<button class="item${e.multi ? ' multi' : ''}" data-edit="${e.id}">${time}${e.emoji ? e.emoji + ' ' : ''}${esc(e.text)}${span}</button>`;
 }
 
 function dayHtml(s, cls, evs, today) {
@@ -279,6 +280,11 @@ function openEvent(date, id) {
     <h2>${longDate(date)}</h2>
     <p class="sub">${ferie(date) ? '🎌 ' + esc(ferie(date)) + ' · ' : ''}${id ? 'Modifier' : 'Qu\'est-ce qui est prévu ?'}</p>
     <textarea id="ev-text" placeholder="Ex : Dîner chez Julie, 20h" maxlength="200">${esc(ev.text)}</textarea>
+    <div class="time-row">
+      <span>🕒 Horaire</span>
+      <input id="ev-time" type="time" value="${esc(ev.time || '')}" aria-label="Horaire">
+      <button id="time-clear" type="button">Aucun</button>
+    </div>
     <div class="span-box">
       <div class="span-row"><span>Du</span><button data-step="from:-1" aria-label="Commencer un jour plus tôt">−</button><b id="from-l"></b><button data-step="from:1" aria-label="Commencer un jour plus tard">+</button></div>
       <div class="span-row"><span>Au</span><button data-step="to:-1" aria-label="Finir un jour plus tôt">−</button><b id="to-l"></b><button data-step="to:1" aria-label="Finir un jour plus tard">+</button></div>
@@ -300,11 +306,13 @@ function openEvent(date, id) {
       sheet.querySelector('#span-n').textContent = n > 1 ? `Sur ${n} jours` : 'Un seul jour · utilise + / − pour l\'étirer avant ou après';
     };
     showSpan();
+    sheet.querySelector('#time-clear').onclick = () => { sheet.querySelector('#ev-time').value = ''; };
     sheet.querySelectorAll('[data-step]').forEach(b => b.onclick = () => {
       const [k, n] = b.dataset.step.split(':');
       if (k === 'from') { from = iso(addDays(parse(from), +n)); if (from > to) to = from; }
       else { to = iso(addDays(parse(to), +n)); if (to < from) from = to; }
       showSpan();
+    sheet.querySelector('#time-clear').onclick = () => { sheet.querySelector('#ev-time').value = ''; };
     });
     sheet.querySelectorAll('[data-emoji]').forEach(b => b.onclick = () => {
       emoji = b.dataset.emoji;
@@ -315,6 +323,8 @@ function openEvent(date, id) {
       if (!text) { if (id) store.remove(id); closeSheet(); return; }
       const data = { type: 'event', date: from, text, emoji, createdAt: ev.createdAt || Date.now() };
       if (to > from) data.end = to;
+      const time = sheet.querySelector('#ev-time').value;
+      if (time) data.time = time;
       store.set(id || newId(), data);
       closeSheet();
     };
