@@ -124,6 +124,14 @@ h1 { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: elli
 }
 .day.sat .item { background: color-mix(in srgb, var(--sat) 10%, var(--card)); }
 .day.sun .item { background: color-mix(in srgb, var(--sun) 10%, var(--card)); }
+.item small { display: block; font-size: 12px; font-weight: 600; opacity: .65; margin-top: 2px; }
+.item.multi { border-left: 4px solid currentColor; }
+.span-box { margin-top: 12px; background: var(--card); border-radius: 14px; padding: 10px 12px; border: 1.5px solid var(--line); }
+.span-row { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+.span-row span { width: 28px; color: var(--muted); font-weight: 600; }
+.span-row b { flex: 1; text-align: center; font-size: 17px; }
+.span-row button { width: 44px; height: 40px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); font-size: 22px; font-weight: 700; }
+.span-box .note { margin: 4px 0 0; text-align: center; }
 .add-hint { color: var(--muted); font-size: 15px; margin-top: auto; opacity: .7; }
 .add-hint.small { font-size: 22px; line-height: 1; margin-top: 0; }
 
