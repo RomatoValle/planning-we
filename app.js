@@ -269,8 +269,8 @@ function toast(msg) {
 }
 
 // Ajouter / modifier un truc prévu
-function openEvent(date, id) {
-  const ev = id ? state.items[id] : { text: '', emoji: '' };
+function openEvent(date, id, prefill) {
+  const ev = id ? state.items[id] : { text: '', emoji: '', ...prefill };
   date = ev.date || date;
   let emoji = ev.emoji || '';
   let from = date, to = ev.end && ev.end > date ? ev.end : date;
@@ -338,6 +338,38 @@ function openEvent(date, id) {
   });
 }
 
+// ── Invitations (.ics) reçues par mail ────────────────────────
+// Lit le premier événement d'une invitation (Outlook, Teams, Google…) : titre, jour, heure, fin
+function parseIcs(raw) {
+  const text = String(raw || '').replace(/\r?\n[ \t]/g, '');
+  const block = (text.match(/BEGIN:VEVENT([\s\S]*?)END:VEVENT/) || [])[1];
+  if (!block) return null;
+  const get = k => { const m = block.match(new RegExp('^' + k + '((?:;[^:\\r\\n]*)?):(.*)$', 'm')); return m ? { params: m[1], value: m[2].trim() } : null; };
+  const when = f => {
+    if (!f) return null;
+    const m = f.value.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})\d{0,2}(Z)?)?/);
+    if (!m) return null;
+    if (!m[4]) return { date: `${m[1]}-${m[2]}-${m[3]}`, allDay: true };
+    // En UTC (Z) : on convertit en heure locale. Sinon (TZID) : on garde l'heure telle quelle
+    const d = m[6] ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5])) : new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]);
+    return { date: iso(d), time: `${pad(d.getHours())}:${pad(d.getMinutes())}` };
+  };
+  const start = when(get('DTSTART'));
+  if (!start) return null;
+  const endF = when(get('DTEND'));
+  let end = start.date;
+  if (endF) end = endF.allDay ? iso(addDays(parse(endF.date), -1)) : endF.date;
+  const title = (get('SUMMARY')?.value || 'Invitation').replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1').slice(0, 200);
+  return { date: start.date, end: end > start.date ? end : undefined, time: start.allDay ? '' : start.time, text: title };
+}
+function importIcs(raw) {
+  const p = parseIcs(raw);
+  if (!p) { toast('Invitation illisible'); return; }
+  const dup = Object.values(state.items).some(v => v.type === 'event' && v.date === p.date && (v.text || '').trim().toLowerCase() === p.text.trim().toLowerCase());
+  if (dup) { toast('Déjà dans le planning'); return; }
+  openEvent(p.date, null, p);
+}
+
 // Choisir un jour de semaine à ajouter entre deux week-ends
 function openAddDay(mondayIso) {
   const mon = parse(mondayIso);
@@ -369,6 +401,9 @@ function openSettings() {
     <div class="grid2"><input id="hol-start" type="date" aria-label="Début"><input id="hol-end" type="date" aria-label="Fin"></div>
     <div class="row"><button class="btn" id="hol-add">＋ Ajouter ces vacances</button></div>
 
+    <h3>Invitation reçue par mail</h3>
+    <label class="btn" style="display:block;text-align:center">📩 Importer une invitation (.ics)<input id="ics-file" type="file" accept=".ics,text/calendar" hidden></label>
+
     <h3>Partage</h3>
     ${firebaseConfig ? `
       <p class="note" style="margin-top:0">Envoie ce lien à la personne avec qui tu partages le planning. Elle l'ouvre sur son iPhone et vous voyez la même chose.</p>
@@ -377,6 +412,7 @@ function openSettings() {
       <div class="row"><button class="btn" id="join">Rejoindre un autre planning</button></div>
     ` : `<p class="note" style="margin-top:0">Pour l'instant, le planning est enregistré sur ce téléphone uniquement. Pour le partager, suis l'étape « Firebase » du guide (README du dépôt GitHub).</p>`}
     <div class="row"><button class="btn" id="close">Fermer</button></div>`, sheet => {
+    sheet.querySelector('#ics-file').onchange = async e => { const f = e.target.files[0]; if (f) importIcs(await f.text()); };
     sheet.querySelectorAll('[data-delhol]').forEach(b => b.onclick = () => { store.remove(b.dataset.delhol); openSettings(); });
     sheet.querySelector('#hol-add').onclick = () => {
       const label = sheet.querySelector('#hol-label').value.trim() || 'Vacances';
@@ -450,6 +486,7 @@ function welcome() {
 }
 
 let holidaysLoaded = false;
+let pendingIcs = null;
 
 // Événements préparés par Claude (presets.json) : ajoutés une seule fois, sans doublon
 // (si un truc du même genre existe déjà ce jour-là, on ne l'ajoute pas ; si tu le supprimes, il ne revient pas)
@@ -501,10 +538,10 @@ async function applyPresets() {
 async function start() {
   // Lien de partage : …#p=CODE
   const fromHash = extractCode(location.hash);
-  if (fromHash) {
-    localStorage.setItem('we-code', fromHash);
-    history.replaceState(null, '', location.pathname);
-  }
+  const icsMatch = location.hash.match(/[#&]ics=([^&]*)/);
+  if (icsMatch) { try { pendingIcs = decodeURIComponent(icsMatch[1]); } catch { pendingIcs = icsMatch[1]; } }
+  if (fromHash) localStorage.setItem('we-code', fromHash);
+  if (fromHash || icsMatch) history.replaceState(null, '', location.pathname);
 
   if (firebaseConfig) {
     const code = localStorage.getItem('we-code');
@@ -535,6 +572,7 @@ async function start() {
     const first = !$('#current');
     render();
     if (first) document.getElementById('current')?.scrollIntoView({ block: 'center' });
+    if (pendingIcs && (sync !== 'off' || Object.keys(items).length)) { const t = pendingIcs; pendingIcs = null; importIcs(t); }
   });
 }
 start();
