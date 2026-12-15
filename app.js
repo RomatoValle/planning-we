@@ -459,7 +459,13 @@ async function applyPresets() {
   try {
     const res = await fetch('presets.json', { cache: 'no-store' });
     if (!res.ok) return;
-    const { items = [], normalize = [] } = await res.json();
+    const { items = [], normalize = [], planning } = await res.json();
+    // Ces événements ne concernent que notre planning à nous : on compare l'empreinte du code (jamais le code lui-même)
+    const code = localStorage.getItem('we-code');
+    if (!code || !crypto.subtle) return;
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
+    const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+    if (planning && hex !== planning) return;
     // Liste des ajouts déjà faits : sur ce téléphone + partagée (pour qu'un événement supprimé par l'un ne revienne pas chez l'autre)
     const done = new Set([...JSON.parse(localStorage.getItem('we-presets') || '[]'), ...(state.items['meta-presets']?.done || [])]);
     const before = done.size;
