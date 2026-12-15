@@ -278,6 +278,23 @@
    "text": "Derby de la Croix de Chamrousse (TEA)",
    "emoji": "🚵",
    "match": "derby"
+  },
+  {
+   "id": "preset-aigle-blanc-2027",
+   "type": "event",
+   "date": "2027-02-27",
+   "time": "17:45",
+   "text": "Trail de l'Aigle Blanc · Manigod",
+   "emoji": "🏃‍♂️",
+   "match": "aigle"
+  },
+  {
+   "id": "preset-aigle-ete-2027",
+   "type": "event",
+   "date": "2027-07-25",
+   "text": "Trail de l'Aigle · Manigod (date à confirmer)",
+   "emoji": "🏃‍♂️",
+   "match": "aigle"
   }
  ],
  "normalize": [
