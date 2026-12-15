@@ -12,7 +12,7 @@ import { firebaseConfig } from './config.js';
 const FIREBASE_VERSION = '13.5.0';
 const ZONE = 'Zone A';   // Annecy (académie de Grenoble)
 const MONTH_HUES = [210, 275, 145, 90, 330, 48, 22, 0, 185, 28, 255, 350]; // une couleur par mois
-const EMOJIS = ['', '🎉', '🍽️', '👨‍👩‍👧', '🏡', '✈️', '🚗', '⛰️', '🏖️', '🏃‍♂️', '💃', '🎂', '🛒', '🎬'];
+const EMOJIS = ['', '🎉', '🍽️', '👨‍👩‍👧', '🏡', '✈️', '🚗', '⛰️', '🏖️', '🏃‍♂️', '💃', '🚵', '🎂', '🛒', '🎬'];
 const WEEKS_AHEAD = 60;
 
 const $ = s => document.querySelector(s);

@@ -233,6 +233,42 @@
    "text": "Danse",
    "emoji": "💃",
    "match": "danse"
+  },
+  {
+   "id": "preset-belier-blanc-2027",
+   "type": "event",
+   "date": "2027-01-15",
+   "end": "2027-01-16",
+   "text": "Bélier Blanc · La Clusaz",
+   "emoji": "🏃‍♂️",
+   "match": "bélier"
+  },
+  {
+   "id": "preset-semi-annecy-2027",
+   "type": "event",
+   "date": "2027-04-24",
+   "time": "09:00",
+   "text": "Semi-marathon du Lac d'Annecy",
+   "emoji": "🏃‍♂️",
+   "match": "semi"
+  },
+  {
+   "id": "preset-semi-geneve-2027",
+   "type": "event",
+   "date": "2027-05-09",
+   "time": "07:45",
+   "text": "Semi-marathon de Genève",
+   "emoji": "🏃‍♂️",
+   "match": "semi"
+  },
+  {
+   "id": "preset-velo-vert-2027",
+   "type": "event",
+   "date": "2027-06-12",
+   "end": "2027-06-13",
+   "text": "Vélo Vert Festival · Les Arcs",
+   "emoji": "🚵",
+   "match": "vélo vert"
   }
  ],
  "normalize": [
