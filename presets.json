@@ -269,6 +269,15 @@
    "text": "Vélo Vert Festival · Les Arcs",
    "emoji": "🚵",
    "match": "vélo vert"
+  },
+  {
+   "id": "preset-derby-chamrousse-2027",
+   "type": "event",
+   "date": "2027-09-18",
+   "end": "2027-09-19",
+   "text": "Derby de la Croix de Chamrousse (TEA)",
+   "emoji": "🚵",
+   "match": "derby"
   }
  ],
  "normalize": [
